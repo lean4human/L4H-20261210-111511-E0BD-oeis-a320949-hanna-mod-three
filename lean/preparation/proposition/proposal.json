@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Because $1+A(x)$ has constant coefficient 2, its inverse is defined in $\\mathbb{Q}[[x]]$.",
+      "id": "normalized-rational-series",
+      "lean_fragment": "def HannaA320949Target.IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{j=0}^{\\infty}\\frac{(1+x)^{j^2}}{(1+A(x))^{j+1}}=1.\n$$",
+      "id": "summand-and-series-equation",
+      "lean_fragment": "noncomputable def HannaA320949Target.summand (A : PowerSeries ℚ) (j : ℕ) : PowerSeries ℚ :=\n  (1 + X : PowerSeries ℚ) ^ (j ^ 2) * ((1 + A) ^ (j + 1))⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Interpret the sum coefficientwise in the usual topology on $\\mathbb{Q}$. For each $k\\ge 0$, the finite subsums of the $x^k$ coefficients converge to $[x^k]1$.",
+      "id": "coefficientwise-rational-hassum",
+      "lean_fragment": "    ∀ k : ℕ, HasSum (fun j : ℕ => coeff k (HannaA320949Target.summand A j))\n      (coeff k (1 : PowerSeries ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there exists a formal power series $A(x)\\in\\mathbb{Q}[[x]]$ with $A(0)=1$ satisfying",
+      "id": "existence-of-normalized-solution",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, HannaA320949Target.IsGF A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such series, prove that each positive-degree coefficient is an integer multiple of 3. Explicitly,\n$$\n\\text{For each }n\\ge 1,\\qquad \\exists z\\in\\mathbb{Z},\\quad [x^n]A(x)=3z.\n$$",
+      "id": "all-positive-coefficients-divisible-by-three",
+      "lean_fragment": "    ∀ A : PowerSeries ℚ, HannaA320949Target.IsGF A →\n      ∀ n : ℕ, 0 < n → ∃ z : ℤ, coeff n A = (3 * z : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9e0b6b03dff745f879159e720f22fea9451958fd",
+  "reading": {
+    "en": {
+      "contribution": "The target makes existence and the universal divisibility implication explicit with coefficientwise rational limits. The fixed TrureTuring result proves both conjuncts.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A320949. TrureTuring supplied the subsequent formal proof in its fixed HannaA320949ModThree.result declaration.",
+      "motivation": "The defining equation for OEIS A320949 has square exponents and a normalized rational generating series. Hanna observed that each displayed positive-degree coefficient is a multiple of three.",
+      "statement": "Prove that there exists a formal power series $A(x)\\in\\mathbb{Q}[[x]]$ with $A(0)=1$ satisfying\n$$\n\\sum_{j=0}^{\\infty}\\frac{(1+x)^{j^2}}{(1+A(x))^{j+1}}=1.\n$$\nFor every such series, prove that each positive-degree coefficient is an integer multiple of 3. Explicitly,\n$$\n\\text{For each }n\\ge 1,\\qquad \\exists z\\in\\mathbb{Z},\\quad [x^n]A(x)=3z.\n$$",
+      "title": "Hanna’s divisibility-by-3 conjecture for OEIS A320949"
+    },
+    "zh": {
+      "contribution": "冻结目标以有理系数逐项收敛解释原方程，明确要求归一化解存在并证明每个解的所有正次系数可被 3 整除。固定的 TrureTuring 声明证明这两个合取项。",
+      "credit": "猜想由 Paul D. Hanna 在 OEIS A320949 提出。其后完整的形式化证明来自 TrureTuring 的固定声明 HannaA320949ModThree.result。",
+      "motivation": "OEIS A320949 以含平方指数的方程定义归一化的有理形式幂级数。Hanna 从所列的正次系数观察到模 3 整除现象。",
+      "statement": "证明存在形式幂级数 $A(x)\\in\\mathbb{Q}[[x]]$，使得 $A(0)=1$ 且满足\n$$\n\\sum_{j=0}^{\\infty}\\frac{(1+x)^{j^2}}{(1+A(x))^{j+1}}=1.\n$$\n证明对每个满足上述条件的级数，其所有正次项系数都是 3 的整数倍。具体而言，\n$$\n\\forall n\\ge 1,\\qquad \\exists z\\in\\mathbb{Z},\\quad [x^n]A(x)=3z.\n$$",
+      "title": "Hanna 关于 OEIS A320949 的模 3 整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111511-E0BD-oeis-a320949-hanna-mod-three",
+  "review_scope": {
+    "boundary_cases": "The j=0 denominator is 1+A, degree k=0 has limit 1, and n=0 is excluded from divisibility because the normalized constant coefficient is 1.",
+    "correspondence": {
+      "conclusion": "A normalized solution exists, and the coefficient of every positive degree of any normalized solution is the rational image of an integer multiple of three.",
+      "correspondence": "The summand and IsGF declarations bind the source expression and its coefficientwise interpretation. The two final conjuncts bind existence and the universal divisibility claim.",
+      "definitions": "The objects are ordinary rational formal power series. The displayed series identity means HasSum in the usual topology on ℚ at every coefficient.",
+      "hypotheses": "The only conditions on a candidate A are unit constant coefficient and the displayed equation in the coefficientwise sense. The claimed coefficient has positive degree.",
+      "reviewer": "site-review-gbGlFTRNuqA5iKr0XJccOROY_YGY_tJrW8_HiJuDnGc",
+      "scope": "The proof obligation concerns the fixed square-exponent equation and modulus three. The OEIS comparison identity and the archive’s separate research directions lie outside its scope.",
+      "source_statement": "OEIS A320949 revision 12, FORMULA, conjectures divisibility by three for all n>0. NAME gives the defining equation and EXAMPLE gives its normalization."
+    },
+    "dependencies": "The frozen target uses Mathlib formal power series inversion and the usual rational topology with HasSum. The separate proof cites the fixed TrureTuring result of the same type.",
+    "domains": "A is in ℚ[[x]], j and k range over ℕ from zero, the coefficient index n is a positive natural number, and z ranges over ℤ.",
+    "nonvacuity": "IsGF demands actual convergence with the specified limit in every degree, and existence of an IsGF witness is the first conjunct of the target.",
+    "preparer": "site-publication-9e0b6b03dff745f879159e720f22fea9451958fd",
+    "reviewer": "site-review-gbGlFTRNuqA5iKr0XJccOROY_YGY_tJrW8_HiJuDnGc",
+    "source_sha256": "58d8c5dd109a7a513253bee7a6f20b2eec940edb1fbfea8dfbb9fbb8c2b7fe54",
+    "target_digest": "a14a6e46ade7bac0c173320b7b0a526d8982fdd5e39f8827a07e439098f366b2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Revision 12 (25 November 2018). OEIS A320949, FORMULA (%F), “a(n) = 0 (mod 3) for n > 0 (conjecture).” The NAME (%N) field gives the defining generating equation. OFFSET (%O) starts at 0, EXAMPLE (%e) gives A(0)=1 and illustrates the same conjecture, and AUTHOR (%A) credits Paul D. Hanna on 13 November 2018.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the divisibility conjecture in OEIS A320949. TrureTuring proved existence and full divisibility for every normalized rational solution in D5.S1.Recurrence.Invariants.HannaA320949ModThree.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "9e0b6b03dff745f879159e720f22fea9451958fd",
+    "sha256": "58d8c5dd109a7a513253bee7a6f20b2eec940edb1fbfea8dfbb9fbb8c2b7fe54"
+  },
+  "source_digest": "58d8c5dd109a7a513253bee7a6f20b2eec940edb1fbfea8dfbb9fbb8c2b7fe54",
+  "sources": {
+    "README.md": {
+      "sha256": "58d8c5dd109a7a513253bee7a6f20b2eec940edb1fbfea8dfbb9fbb8c2b7fe54"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.Topology.Instances.Rat\nimport Mathlib.Topology.Algebra.InfiniteSum.Defs\n\nopen PowerSeries\n\n/-- The summand in the defining equation of OEIS A320949. -/\nnoncomputable def HannaA320949Target.summand (A : PowerSeries ℚ) (j : ℕ) : PowerSeries ℚ :=\n  (1 + X : PowerSeries ℚ) ^ (j ^ 2) * ((1 + A) ^ (j + 1))⁻¹\n\n/-- The normalized equation, summed coefficientwise in ℚ. -/\ndef HannaA320949Target.IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧\n    ∀ k : ℕ, HasSum (fun j : ℕ => coeff k (HannaA320949Target.summand A j))\n      (coeff k (1 : PowerSeries ℚ))\n\n/-- A normalized solution exists, and every positive-degree coefficient of any such solution is a multiple of 3 in ℤ. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, HannaA320949Target.IsGF A) ∧\n    ∀ A : PowerSeries ℚ, HannaA320949Target.IsGF A →\n      ∀ n : ℕ, 0 < n → ∃ z : ℤ, coeff n A = (3 * z : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "a14a6e46ade7bac0c173320b7b0a526d8982fdd5e39f8827a07e439098f366b2"
+  },
+  "target_id": "proposition"
+}

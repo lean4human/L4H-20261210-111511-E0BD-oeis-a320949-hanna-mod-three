@@ -24,6 +24,30 @@
           "value": "此猜想考察含平方指数的生成方程是否迫使 $A(x)$ 属于 $1+3x\\mathbb{Z}[[x]]$。"
         }
       },
+      "review": {
+        "boundary_cases": "The j=0 denominator is 1+A, degree k=0 has limit 1, and n=0 is excluded from divisibility because the normalized constant coefficient is 1.",
+        "correspondence": {
+          "conclusion": "A normalized solution exists, and the coefficient of every positive degree of any normalized solution is the rational image of an integer multiple of three.",
+          "correspondence": "The summand and IsGF declarations bind the source expression and its coefficientwise interpretation. The two final conjuncts bind existence and the universal divisibility claim.",
+          "definitions": "The objects are ordinary rational formal power series. The displayed series identity means HasSum in the usual topology on ℚ at every coefficient.",
+          "hypotheses": "The only conditions on a candidate A are unit constant coefficient and the displayed equation in the coefficientwise sense. The claimed coefficient has positive degree.",
+          "reviewer": "site-review-gbGlFTRNuqA5iKr0XJccOROY_YGY_tJrW8_HiJuDnGc",
+          "scope": "The proof obligation concerns the fixed square-exponent equation and modulus three. The OEIS comparison identity and the archive’s separate research directions lie outside its scope.",
+          "source_statement": "OEIS A320949 revision 12, FORMULA, conjectures divisibility by three for all n>0. NAME gives the defining equation and EXAMPLE gives its normalization."
+        },
+        "dependencies": "The frozen target uses Mathlib formal power series inversion and the usual rational topology with HasSum. The separate proof cites the fixed TrureTuring result of the same type.",
+        "domains": "A is in ℚ[[x]], j and k range over ℕ from zero, the coefficient index n is a positive natural number, and z ranges over ℤ.",
+        "evidence": {
+          "audit_sha256": "1fa80790e905ddb252c8a1b0c34a90b84cd8dff914a393a5caf346ccc38a782f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "edef518de716998597bde2b7c26d6753975148d6ba8981c4cea8a8de20824385"
+        },
+        "nonvacuity": "IsGF demands actual convergence with the specified limit in every degree, and existence of an IsGF witness is the first conjunct of the target.",
+        "preparer": "site-publication-9e0b6b03dff745f879159e720f22fea9451958fd",
+        "reviewer": "site-review-gbGlFTRNuqA5iKr0XJccOROY_YGY_tJrW8_HiJuDnGc",
+        "source_sha256": "58d8c5dd109a7a513253bee7a6f20b2eec940edb1fbfea8dfbb9fbb8c2b7fe54",
+        "target_digest": "a14a6e46ade7bac0c173320b7b0a526d8982fdd5e39f8827a07e439098f366b2"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "9e0b6b03dff745f879159e720f22fea9451958fd",
         "sha256": "58d8c5dd109a7a513253bee7a6f20b2eec940edb1fbfea8dfbb9fbb8c2b7fe54"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a14a6e46ade7bac0c173320b7b0a526d8982fdd5e39f8827a07e439098f366b2"
     }
   }
