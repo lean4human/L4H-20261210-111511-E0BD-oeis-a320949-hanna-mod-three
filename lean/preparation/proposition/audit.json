@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The normalization fixes degree zero at 1. The divisibility conjunct covers positive degrees and leaves degree zero fixed.",
+      "clause": "normalized-rational-series",
+      "conclusion": "Every series admitted by IsGF is normalized and its denominator powers are invertible as formal series.",
+      "definitions": "The constant coefficient of a formal series is its evaluation at zero. Thus constantCoeff A = 1 is A(0)=1.",
+      "dependencies": "PowerSeries.Inverse provides formal inversion over ℚ. Unit constant coefficient makes its inverse the required denominator operation.",
+      "hypotheses": "EXAMPLE starts with 1, so the denominator base 1+A has constant coefficient 1+1=2, an invertible rational.",
+      "nonvacuity": "The first conjunct requires an actual rational A satisfying both the normalization and the full coefficientwise equation.",
+      "quantifiers": "IsGF is a predicate on each rational power series A. Both conjuncts of the target use that same predicate.",
+      "scope_and_credit": "The unit normalization comes from Hanna’s EXAMPLE, and the rational formal-series domain makes the fixed formal reading explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=0 the numerator is 1 and the denominator is 1+A. At j=2 the numerator exponent is 4 and the denominator exponent is 3.",
+      "clause": "summand-and-series-equation",
+      "conclusion": "Summing the NAME summands gives the unit power series. The right-hand side is imposed by the coefficientwise HasSum clause.",
+      "definitions": "The Lean summand multiplies (1+X) to the square j^2 by the inverse of the full power (1+A)^(j+1).",
+      "dependencies": "Natural powers and formal inversion implement the literal source summand. The coefficientwise clause supplies its rational limit.",
+      "hypotheses": "The same formal variable X occurs in every numerator and the same normalized A in every denominator.",
+      "nonvacuity": "The j=0 term is defined under the unit condition. The existential conjunct separately requires summability and equality in every degree.",
+      "quantifiers": "The summation index j runs over all natural numbers, starting at zero and with no finite upper bound.",
+      "scope_and_credit": "The defining formula is Hanna’s NAME equation, expanded in EXAMPLE at line 261. The separate geometric comparison is outside the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum is 1 at degree zero and 0 at each positive degree. The constant terms are 2^(-(j+1)), consistent with ordinary rational convergence.",
+      "clause": "coefficientwise-rational-hassum",
+      "conclusion": "At each degree the limit is coeff k (1 : PowerSeries ℚ), so the right-hand side is the entire unit series.",
+      "definitions": "HasSum is convergence of finite subsums to the degree-k coefficient of the unit series in the usual rational topology.",
+      "dependencies": "Topology.Instances.Rat supplies the topology on ℚ and InfiniteSum.Defs supplies HasSum. PowerSeries.coeff extracts ordinary coefficients.",
+      "hypotheses": "The summands in HasSum use the same normalized A and the rational coefficient map coeff k.",
+      "nonvacuity": "HasSum supplies an actual limit in every degree. The existence conjunct binds A to the complete predicate containing these limits.",
+      "quantifiers": "For every natural degree k, the coefficients indexed by every natural j form a rational HasSum obligation.",
+      "scope_and_credit": "Coefficientwise rational convergence is the explicit formal reading of the OEIS display, also recorded at upstream lines 276–292.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The displayed finite prefix identifies the intended normalization while the existential target requires an infinite formal series.",
+      "clause": "existence-of-normalized-solution",
+      "conclusion": "The target must supply a normalized rational series before the full conjunction can hold.",
+      "definitions": "The existence claim invokes exactly the same IsGF as the universal conjunct, namely normalization together with all coefficient sums.",
+      "dependencies": "The fixed upstream result has the same witness obligation in claim and is cited for the complete conjunction.",
+      "hypotheses": "Hanna’s generating series in EXAMPLE begins with 1 and satisfies the NAME identity. The formal target asks for a witness with those conditions.",
+      "nonvacuity": "This existential conjunct prevents the universal divisibility statement from holding merely because IsGF has no instances.",
+      "quantifiers": "The first conjunct existentially binds at least one A : PowerSeries ℚ and imposes the full IsGF condition on it.",
+      "scope_and_credit": "Existence is explicit in the frozen presentational formulation and supported by the source’s description of its generating function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard excludes n=0, where the coefficient is 1, and includes every positive index starting at 1 with no upper cutoff.",
+      "clause": "all-positive-coefficients-divisible-by-three",
+      "conclusion": "The coefficient belongs to the image of 3ℤ in ℚ, so the conclusion includes integrality and divisibility by 3.",
+      "definitions": "The ordinary coefficient coeff n A is rational, and 3*z is formed in ℤ and coerced to ℚ for equality.",
+      "dependencies": "The coefficient map and the integer-to-rational coercion express literal divisibility, and the fixed upstream theorem proves this direction.",
+      "hypotheses": "IsGF A includes both normalization and the complete equation, and the positivity guard is only on the degree n.",
+      "nonvacuity": "The separate existence conjunct ensures the statement applies to a solution. The integer witness is required separately at every positive degree.",
+      "quantifiers": "For every normalized solution A and every natural n with 0<n there exists an integer z, which may depend on A and n.",
+      "scope_and_credit": "Hanna owns the FORMULA conjecture. TrureTuring owns the later formal proof. Positivity and exact 3-adic valuations are outside both claims.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "edef518de716998597bde2b7c26d6753975148d6ba8981c4cea8a8de20824385",
+  "repository": "lean4human/L4H-20261210-111511-E0BD-oeis-a320949-hanna-mod-three",
+  "reviewer_operation": "site-review-gbGlFTRNuqA5iKr0XJccOROY_YGY_tJrW8_HiJuDnGc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the archived OEIS NAME, OFFSET, FORMULA, EXAMPLE and AUTHOR against the frozen README and Target. NAME and the first EXAMPLE identity give the same summand and right-hand side, and EXAMPLE supplies unit normalization. FORMULA is the only original conjecture. The other EXAMPLE computation illustrates divisibility, and the geometric comparison is background. The target requires a normalized rational witness and an integer multiple-of-three witness for every positive coefficient of every solution. The separate positivity and exact valuation directions occur in the TrureTuring dossier outside the OEIS conjecture.",
+  "source_digest": "58d8c5dd109a7a513253bee7a6f20b2eec940edb1fbfea8dfbb9fbb8c2b7fe54",
+  "target_id": "proposition"
+}
